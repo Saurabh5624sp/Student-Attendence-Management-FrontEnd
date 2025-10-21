@@ -1,0 +1,27 @@
+.view-attendance-card {
+  border-radius: 20px;
+  background: linear-gradient(to right, #ffffff, #f0f4ff);
+  max-width: 500px;
+  margin: auto;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #0052D4, #4364F7, #6FB1FC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+.btn-gradient {
+  background: linear-gradient(to right, #0052D4, #4364F7);
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 50px;
+  padding: 10px 20px;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(to right, #4364F7, #6FB1FC);
+  box-shadow: 0 4px 15px rgba(67, 100, 247, 0.5);
+}

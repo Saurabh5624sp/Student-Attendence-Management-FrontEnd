@@ -1,0 +1,114 @@
+/* Ensure consistent font and no default margins */
+body {
+    font-family: 'Poppins', sans-serif !important;
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1e3c72, #2a5298); /* Gradient background */
+    overflow: hidden;
+}
+
+/* Container for centering the login card */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+/* Login card styling */
+.login-card {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+/* Card title */
+.login-card .card-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: #1e3c72;
+}
+
+/* Form input styling */
+.form-control {
+    border-radius: 8px;
+    border: 1px solid #ced4da;
+    padding: 10px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+    outline: none;
+}
+
+/* Form label styling */
+.form-label {
+    font-weight: 500;
+    color: #333;
+}
+
+/* Login button styling with gradient */
+.login-btn {
+    background: linear-gradient(45deg, #007bff, #00c4ff);
+    color: white !important;
+    padding: 12px;
+    border-radius: 50px;
+    border: none;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 123, 255, 0.3);
+}
+
+.login-btn:hover {
+    background: linear-gradient(45deg, #0056b3, #0096cc);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.5);
+}
+
+/* Back to Home link */
+.back-link {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: color 0.3s ease;
+}
+
+.back-link:hover {
+    color: #0056b3;
+    text-decoration: underline;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .login-card {
+        max-width: 90%;
+        padding: 15px;
+    }
+
+    .login-card .card-title {
+        font-size: 1.5rem;
+    }
+
+    .form-control {
+        font-size: 0.9rem;
+        padding: 8px;
+    }
+
+    .login-btn {
+        padding: 10px;
+    }
+}

@@ -1,0 +1,45 @@
+<app-admin-menu></app-admin-menu>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+<table class="table table-hover table-dark">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">UserName</th>
+      <th scope="col">Password</th>
+      <th scope="col">First Name</th>
+      <th scope="col">Last Name</th>
+      <th scope="col">Email</th>
+      <th scope="col">Role</th>
+       <th scope="col">Action</th>
+
+    </tr>
+  </thead>
+<tbody>
+  <tr *ngFor="let user of users; let i = index">
+    <td>{{ i + 1 }}</td>
+    <td>{{ user.username }}</td>
+    <td>{{ user.password }}</td>
+    <td>{{ user.firstName }}</td>
+    <td>{{ user.lastName }}</td>
+    <td>{{ user.email }}</td>
+    <td>{{ user.role }}</td>
+    <td>
+      <a [routerLink]="['/edit-user',user.username]"  class="btn btn-primary">Edit</a>
+      &nbsp;
+      <button (click)="deleteUser(user.username)" class="btn btn-danger">Delete</button>
+    </td>
+  </tr>
+</tbody>
+</table>
+</body>
+</html>
+
+<!-- <p>all-users works!</p> -->

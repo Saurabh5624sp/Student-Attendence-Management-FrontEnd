@@ -1,0 +1,77 @@
+/* Card styling */
+.registration-card {
+  border-radius: 20px;
+  background: linear-gradient(to right, #ffffff, #f0f4ff);
+  border: none;
+}
+
+/* Gradient Heading */
+.text-gradient {
+  background: linear-gradient(to right, #0052D4, #4364F7, #6FB1FC);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+}
+
+/* Gradient Button */
+.btn-gradient {
+  background: linear-gradient(to right, #0052D4, #4364F7);
+  border: none;
+  color: white;
+  font-weight: 600;
+  border-radius: 50px;
+  transition: 0.3s ease-in-out;
+}
+
+.btn-gradient:hover {
+  background: linear-gradient(to right, #4364F7, #6FB1FC);
+  box-shadow: 0 4px 15px rgba(67, 100, 247, 0.5);
+}
+
+/* Input group styling */
+.input-group-text {
+  background-color: #e0e7ff;
+  border: none;
+  color: #2c3e50;
+}
+
+.form-control:focus {
+  box-shadow: 0 0 5px rgba(67, 100, 247, 0.5);
+  border-color: #4364F7;
+}
+
+/* Error messages */
+span.ng-invalid.ng-touched,
+span.ng-touched.ng-dirty {
+  color: red;
+  font-size: 0.85rem;
+  margin-top: 4px;
+  display: block;
+}
+
+/* Highlight invalid input */
+input.ng-invalid.ng-touched,
+input.ng-touched.ng-dirty.ng-invalid,
+select.ng-invalid.ng-touched,
+textarea.ng-invalid.ng-touched {
+  border-color: red;
+  background-color: #fff6f6;
+}
+
+/* Form check radio spacing */
+.form-check-inline {
+  margin-right: 1.5rem;
+}
+
+/* Mobile responsive fix */
+@media (max-width: 576px) {
+  .registration-card {
+    padding: 2rem 1rem;
+  }
+
+  .btn-gradient {
+    width: 100%;
+  }
+}
+
+

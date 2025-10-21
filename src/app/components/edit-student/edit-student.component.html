@@ -1,0 +1,50 @@
+<p>edit-student works!</p>
+
+
+<div class="container mt-5">
+  <div class="card registration-card shadow-lg p-5">
+    <h3 class="text-center text-gradient mb-4">Update Student</h3>
+
+    <form *ngIf="dataLoaded" [formGroup]="student" (ngSubmit)="UpdateStudent()">
+      <div class="row g-4">
+
+        <!-- id -->
+        <div class="col-md-6">
+          <label for="id" class="form-label">ID</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+            <input type="text" id="id" class="form-control" placeholder="Enter id" formControlName="id"  required>
+            <span *ngIf="student.get('id')?.invalid && student.get('id')?.touched" class="validation-error">Invalid id</span>
+          </div>
+        </div>
+
+        <!-- Student name -->
+        <div class="col-md-6">
+          <label for="name" class="form-label">name</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-person-circle"></i></span>
+            <input type="text" id="name" class="form-control" placeholder="Enter name" formControlName="name"  required>
+            <span *ngIf="student.get('name')?.invalid && student.get('name')?.touched" class="validation-error">Invalid name</span>
+          </div>
+        </div>
+
+        <!-- Email -->
+        <div class="col-md-6">
+          <label for="email" class="form-label">Email</label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+            <input type="email" id="email" class="form-control" placeholder="Enter email" formControlName="email" required>
+            <span *ngIf="student.get('email')?.invalid && student.get('email')?.touched" class="validation-error">Invalid Email</span>
+          </div>
+        </div>
+
+        <!-- Submit Button -->
+        <div class="text-center mt-5">
+          <button type="submit" [disabled]="student.invalid" class="btn btn-gradient px-5 py-2">Update</button>
+        </div>
+
+      </div>
+    </form>
+
+  </div>
+</div>

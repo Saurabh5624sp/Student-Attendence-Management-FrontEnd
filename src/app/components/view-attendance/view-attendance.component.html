@@ -1,0 +1,92 @@
+<app-admin-menu></app-admin-menu>
+<div class="card attendance-card p-4 shadow">
+  <h3 class="text-center text-gradient mb-4">View Attendance</h3>
+
+  <form [formGroup]="attendanceForm">
+    <div class="form-group mb-3">
+      <label>Select Faculty</label>
+      <select class="form-control" formControlName="faculty">
+        <option value="">-- Choose Faculty --</option>
+        <option *ngFor="let f of faculties" [value]="f.firstName">{{ f.firstName }}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-3">
+      <label>Select Subject</label>
+      <select class="form-control" formControlName="subjectId">
+        <option value="">-- Choose Subject --</option>
+        <option *ngFor="let s of subjects" [value]="s.id">{{ s.name }}</option>
+      </select>
+    </div>
+
+    <div class="form-group mb-4">
+      <label>Select Date</label>
+      <input type="date" class="form-control" formControlName="date" />
+    </div>
+
+    <div class="d-flex gap-2">
+      <button type="button" [disabled]="attendanceForm.invalid" class="btn btn-gradient w-100" (click)="viewAttendance()">View Attendance</button>
+      <button type="button" class="btn btn-secondary w-100" routerLink="/view-all-attendance" >Show All</button>
+    </div>
+  </form>
+</div>
+
+<!-- ✅ Modal for View Attendance -->
+<div class="modal fade" id="attendanceModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Attendance Records</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul *ngIf="filteredAttendance.length > 0">
+          <li *ngFor="let record of filteredAttendance">{{ record.studentName }}</li>
+        </ul>
+        <p *ngIf="filteredAttendance.length === 0">No records found.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Table for Show All Attendance -->
+<div class="mt-4" *ngIf="allAttendance.length > 0">
+  <h5>All Attendance Records</h5>
+  <table class="table table-bordered table-striped">
+    <thead>
+      <tr>
+        <th>Student Name</th>
+        <th>Subject</th>
+        <th>Faculty</th>
+        <th>Date</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of allAttendance">
+        <td>{{ a.studentName }}</td>
+        <td>{{ a.subjectName }}</td>
+        <td>{{ a.facultyName }}</td>
+        <td>{{ a.date }}</td>
+        <td>{{ a.status }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+<!-- Student Names Modal -->
+<div class="modal fade" id="studentModal" tabindex="-1" aria-labelledby="studentModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="studentModalLabel">Present Students  :{{presentStudents.length}}</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <ul *ngIf="presentStudents.length > 0">
+          <li *ngFor="let student of presentStudents">{{ student.name }}</li>
+        </ul>
+        <p *ngIf="presentStudents.length === 0">No students found.</p>
+      </div>
+    </div>
+  </div>
+</div>

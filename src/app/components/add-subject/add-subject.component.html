@@ -1,0 +1,22 @@
+<app-admin-menu></app-admin-menu>
+
+
+<div class="container mt-5 d-flex justify-content-center">
+  <div class="card p-4 registration-card shadow w-50">
+    <h3 class="text-center mb-4 text-gradient">Add Subject</h3>
+
+    <form [formGroup]="subjectForm" (ngSubmit)="addSubject()">
+      <div class="form-group mb-3">
+        <label for="subjectName">Subject Name</label>
+        <input type="text" id="subjectName" class="form-control"
+               formControlName="name" placeholder="Enter subject name">
+        <span class="validation-error" *ngIf="subjectForm.get('name')?.touched && subjectForm.get('name')?.invalid">
+          Subject name is required
+        </span>
+      </div>
+
+      <button type="submit" [disabled]="subjectForm.invalid" class="btn btn-gradient w-100 mt-3">Add Subject</button>
+    </form>
+  </div>
+</div>
+

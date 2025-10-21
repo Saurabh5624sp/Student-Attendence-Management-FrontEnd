@@ -1,0 +1,32 @@
+<app-admin-menu></app-admin-menu>
+<div class="table-responsive">
+  <table class="table table-bordered table-hover mt-4">
+    <thead class="table-dark">
+      <tr>
+        <th>#</th>
+        <th>Faculty</th>
+        <th>Subject</th>
+        <th>Date</th>
+        <th>Time</th>
+        <th>No. of Students</th>
+        <th>Present Students</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let record of allRecords; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ record.user?.firstName }}</td>
+        <td>{{ record.subject?.name }}</td>
+        <td>{{ record.date }}</td>
+        <td>{{ record.time }}</td>
+        <td>{{ record.numberOfStudents }}</td>
+        <td>
+          <ul>
+            <li *ngFor="let s of record.students">{{ s.name }}</li>
+          </ul>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
